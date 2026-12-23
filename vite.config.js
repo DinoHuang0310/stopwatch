@@ -7,6 +7,11 @@ import { VitePWA } from 'vite-plugin-pwa'
 const base = '/stopwatch/'
 
 export default defineConfig({
+  preview: {
+    host: '0.0.0.0',
+    allowedHosts: ['.ngrok-free.app'],
+  },
+
   base,
 
   plugins: [
