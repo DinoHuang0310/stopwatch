@@ -9,7 +9,7 @@
     >
       <!-- Minutes : Seconds -->
       <div
-        class="grid grid-cols-[repeat(5,1ch)] justify-items-center text-[20vw] leading-none"
+        class="grid grid-cols-[repeat(5,1ch)] justify-items-center text-[20vw] portrait:text-[22vw] leading-none"
       >
         <span v-for="(char, i) in formattedMainTime" :key="i">
           {{ char }}
@@ -35,11 +35,11 @@
 
     <!-- Controls -->
     <div
-      class="absolute w-full bottom-0 flex justify-center items-center gap-5 p-6"
+      class="absolute w-full -bottom-6 flex justify-center items-center gap-2 portrait:gap-1"
     >
       <!-- Reset -->
       <button
-        class="w-16 aspect-square rounded-full bg-amber-50/60 text-black uppercase text-xs font-bold"
+        class="w-28 aspect-square rounded-full bg-amber-50/60 text-black uppercase text-xs font-bold mt-6"
         @click="reset"
       >
         Reset
@@ -47,17 +47,56 @@
 
       <!-- Start / Stop -->
       <button
-        class="w-20 aspect-square rounded-full bg-primary text-black uppercase text-sm font-bold"
+        class="relative w-32 aspect-square rounded-full bg-primary text-black uppercase text-sm font-bold"
         @click="toggleTimer"
       >
         {{ status ? 'Stop' : 'Start' }}
       </button>
 
       <div
-        class="w-16 aspect-square rounded-full flex justify-center items-center bg-amber-50/60 text-black uppercase text-xs font-bold"
+        class="w-28 aspect-square rounded-full flex justify-center items-center bg-amber-50/60 text-black uppercase text-xs font-bold mt-6"
       >
-        D
+        <svg
+          version="1.1"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 2328 2500"
+          width="40%"
+          height="40%"
+          :class="{ 'dino-running': status }"
+        >
+          <g>
+            <path
+              fill="#666666"
+              d="M1286.5,2039.8v-114.5h117v-117.1h113.4v-172h117v-402.6h95.1V1347h135.3v-248.9h-230.4V885.8h460.7V750.4
+              h-347.4v-95.2H2325V117.1h-117V0h-939.7v117.1h-113.4v750.4h-117V981H866v117.1H694.1v117.1h-117v113.5H365v-117.1H251.7v-113.5
+              h-117V867.5H3v710.1h113.4v117.1h117v113.5h113.4v117.1h117v113.5L1286.5,2039.8z M1520.5,307.5h-138.9V168.4h138.9V307.5z"
+            />
+
+            <rect
+              x="1381.6"
+              y="168.4"
+              fill="#FFFFFF"
+              width="138.9"
+              height="139.1"
+            />
+          </g>
+
+          <!-- 第一隻腳 -->
+          <polygon
+            class="dino-leg leg-one"
+            fill="#666666"
+            points="1037.8,2154.9 1154.9,2154.9 1154.9,2499 1403.5,2499 1403.5,2367.2 1286.5,2367.2 1286.5,2038.8 1037.8,2038.8"
+          />
+
+          <!-- 第二隻腳 -->
+          <polygon
+            class="dino-leg leg-two"
+            fill="#666666"
+            points="825.8,2499 825.8,2367.2 712.4,2367.2 712.4,2268.4 825.8,2268.4 825.8,2154.9 942.8,2154.9 942.8,2038.8 577.1,2038.8 577.1,2499"
+          />
+        </svg>
       </div>
+
     </div>
   </main>
 </template>
@@ -139,3 +178,40 @@ onUnmounted(() => {
   clearInterval(interval)
 })
 </script>
+
+<style>
+.dino-leg {
+  transform-box: view-box;
+  transform: translateY(0);
+}
+
+/* 第一隻腳 */
+.dino-running .leg-one {
+  animation: leg-one-step 0.24s steps(1, end) infinite;
+}
+
+/* 第二隻腳 */
+.dino-running .leg-two {
+  animation: leg-two-step 0.24s steps(1, end) infinite;
+}
+
+@keyframes leg-one-step {
+  0%, 49.9% {
+    transform: translateY(0);
+  }
+
+  50%, 100% {
+    transform: translateY(-180px);
+  }
+}
+
+@keyframes leg-two-step {
+  0%, 49.9% {
+    transform: translateY(-180px);
+  }
+
+  50%, 100% {
+    transform: translateY(0);
+  }
+}
+</style>
